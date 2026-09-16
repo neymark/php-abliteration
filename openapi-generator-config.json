@@ -1,0 +1,10 @@
+{
+  "packageName": "abliteration/abliteration",
+  "invokerPackage": "Abliteration\\Client",
+  "srcBasePath": "lib",
+  "artifactVersion": "0.1.0",
+  "gitUserId": "neymark",
+  "gitRepoId": "php-abliteration",
+  "composerVendorName": "abliteration",
+  "composerPackageName": "abliteration"
+}

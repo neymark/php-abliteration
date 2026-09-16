@@ -1,0 +1,13 @@
+# Error
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**error** | **string** | Stable machine-readable slug. |
+**message** | **string** | Human-readable detail. May be reworded at any time. | [optional]
+**retry_after** | **int** | Seconds to wait. Present on 429. | [optional]
+**credits_remaining** | **int** | Present on 402. | [optional]
+**request_id** | **string** |  |
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

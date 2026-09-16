@@ -1,8 +1,13 @@
 {
     "name": "abliteration/abliteration",
-    "description": "PHP wrapper for the abliteration.org catalog API (namespace-reservation stub)",
-    "type": "library",
-    "keywords": ["abliteration", "llm", "catalog", "api", "cli"],
+    "description": "Auto-generated PHP client for the abliteration.org LLM catalog API. Covers every route on /api/v1 with typed models.",
+    "keywords": [
+        "abliteration",
+        "llm",
+        "catalog",
+        "api",
+        "openapi"
+    ],
     "homepage": "https://abliteration.org/api",
     "license": "MIT",
     "authors": [
@@ -12,11 +17,25 @@
         }
     ],
     "require": {
-        "php": ">=7.4"
+        "php": "^7.4 || ^8.0",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.3",
+        "guzzlehttp/psr7": "^1.7 || ^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^8.0 || ^9.0",
+        "friendsofphp/php-cs-fixer": "^3.5"
     },
     "autoload": {
         "psr-4": {
-            "Abliteration\\": "src/"
+            "Abliteration\\Client\\": "lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Abliteration\\Client\\Test\\": "test/"
         }
     },
     "support": {
