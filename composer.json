@@ -1,0 +1,27 @@
+{
+    "name": "abliteration/abliteration",
+    "description": "PHP wrapper for the abliteration.org catalog API (namespace-reservation stub)",
+    "type": "library",
+    "keywords": ["abliteration", "llm", "catalog", "api", "cli"],
+    "homepage": "https://abliteration.org/api",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Catyonic OU",
+            "email": "contact@catyonic.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Abliteration\\": "src/"
+        }
+    },
+    "support": {
+        "issues": "https://abliteration.org/api",
+        "source": "https://abliteration.org/api",
+        "docs": "https://abliteration.org/api"
+    }
+}
