@@ -97,9 +97,9 @@ $apiInstance = new Abliteration\Client\Api\AuthorsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$sort = '-total_downloads'; // string
-$limit = 50; // int | Rows to return, 1 to 1000. Values outside the range are clamped, not rejected.
-$offset = 0; // int | Rows to skip. Negative and non-numeric values are treated as 0.
+$sort = 'total_downloads'; // string | Bare key is DESC (largest first); a leading `-` flips to ASC. Aliases: `downloads` == `total_downloads`, `models` == `total_models`, `likes` == `total_likes`.
+$limit = 50; // int | Rows to return, 1 to 1000. The cap is 1000 rows per call: larger values are clamped to 1000, so page with `offset` by the number of rows you actually received. 0, negative and non-numeric values are rejected with 400 and not billed.
+$offset = 0; // int | Rows to skip, 0 or more. Negative and non-numeric values are rejected with 400 and not billed.
 
 try {
     $result = $apiInstance->listAuthors($sort, $limit, $offset);
@@ -113,9 +113,9 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **sort** | **string**|  | [optional] [default to &#39;-total_downloads&#39;] |
-| **limit** | **int**| Rows to return, 1 to 1000. Values outside the range are clamped, not rejected. | [optional] [default to 50] |
-| **offset** | **int**| Rows to skip. Negative and non-numeric values are treated as 0. | [optional] [default to 0] |
+| **sort** | **string**| Bare key is DESC (largest first); a leading &#x60;-&#x60; flips to ASC. Aliases: &#x60;downloads&#x60; &#x3D;&#x3D; &#x60;total_downloads&#x60;, &#x60;models&#x60; &#x3D;&#x3D; &#x60;total_models&#x60;, &#x60;likes&#x60; &#x3D;&#x3D; &#x60;total_likes&#x60;. | [optional] [default to &#39;total_downloads&#39;] |
+| **limit** | **int**| Rows to return, 1 to 1000. The cap is 1000 rows per call: larger values are clamped to 1000, so page with &#x60;offset&#x60; by the number of rows you actually received. 0, negative and non-numeric values are rejected with 400 and not billed. | [optional] [default to 50] |
+| **offset** | **int**| Rows to skip, 0 or more. Negative and non-numeric values are rejected with 400 and not billed. | [optional] [default to 0] |
 
 ### Return type
 

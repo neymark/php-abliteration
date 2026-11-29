@@ -18,7 +18,7 @@ getIndex($id): \Abliteration\Client\Model\GetIndex200Response
 
 One index with history
 
-Cost: 10 credits. Only dai has a history series; the others return an empty array with history_available false.
+Cost: 10 credits. Only dai has a series in history; the others return an empty history array. freedom-velocity also returns daily_history, its stored daily values oldest first, and its history_available is true when that series is non-empty. freedom-velocity: average days from a base model's release on Hugging Face (repo createdAt) until the first catalog model derived from it (abliterated or uncensored, at any depth, including delisted models) appears on Hugging Face, across base models released on or after 2024-06-01. The base must be a valid original: chains whose top is a catalog model or carries an abliterated, uncensored or heretic marker are excluded. The median and the number of bases are returned as median and bases_count.
 
 ### Example
 
@@ -37,7 +37,7 @@ $apiInstance = new Abliteration\Client\Api\IndicesApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 'id_example'; // string
+$id = 'id_example'; // string | Canonical id or one of the short aliases (DAI, FV, WEAP, F2W). Case-insensitive.
 
 try {
     $result = $apiInstance->getIndex($id);
@@ -51,7 +51,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**|  | |
+| **id** | **string**| Canonical id or one of the short aliases (DAI, FV, WEAP, F2W). Case-insensitive. | |
 
 ### Return type
 
@@ -78,7 +78,7 @@ listIndices(): \Abliteration\Client\Model\ListIndices200Response
 
 All four indices
 
-Cost: 20 credits. Check the measured flag before treating a value as a finding.
+Cost: 20 credits. Check the measured flag before treating a value as a finding. freedom-velocity: average days from a base model's release on Hugging Face (repo createdAt) until the first catalog model derived from it (abliterated or uncensored, at any depth, including delisted models) appears on Hugging Face, across base models released on or after 2024-06-01. The base must be a valid original: chains whose top is a catalog model or carries an abliterated, uncensored or heretic marker are excluded. The median and the number of bases are returned as median and bases_count.
 
 ### Example
 

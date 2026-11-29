@@ -36,10 +36,10 @@ $apiInstance = new Abliteration\Client\Api\TimelineApi(
     new GuzzleHttp\Client(),
     $config
 );
-$from = 'from_example'; // string | Inclusive lower bound on the event date, ISO-8601.
-$to = 'to_example'; // string | Inclusive upper bound on the event date, ISO-8601.
+$from = 'from_example'; // string | Inclusive lower bound on the event date; a timestamp counts as its UTC day. Accepts a date (2026-01-31) or a timestamp (2026-01-31T12:00:00Z, any UTC offset). An unparseable or impossible date (2026-02-30) is rejected with 400 and not billed.
+$to = 'to_example'; // string | Inclusive upper bound on the event date; a timestamp counts as its UTC day. Accepts a date (2026-01-31) or a timestamp (2026-01-31T12:00:00Z, any UTC offset). An unparseable or impossible date (2026-02-30) is rejected with 400 and not billed.
 $event_type = 'event_type_example'; // string | Event type, case-insensitive.
-$limit = 100; // int
+$limit = 100; // int | Rows to return, 1 to 1000. The cap is 1000 rows per call: larger values are clamped to 1000, so page with `offset` by the number of rows you actually received. 0, negative and non-numeric values are rejected with 400 and not billed.
 
 try {
     $result = $apiInstance->listTimeline($from, $to, $event_type, $limit);
@@ -53,10 +53,10 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **from** | **string**| Inclusive lower bound on the event date, ISO-8601. | [optional] |
-| **to** | **string**| Inclusive upper bound on the event date, ISO-8601. | [optional] |
+| **from** | **string**| Inclusive lower bound on the event date; a timestamp counts as its UTC day. Accepts a date (2026-01-31) or a timestamp (2026-01-31T12:00:00Z, any UTC offset). An unparseable or impossible date (2026-02-30) is rejected with 400 and not billed. | [optional] |
+| **to** | **string**| Inclusive upper bound on the event date; a timestamp counts as its UTC day. Accepts a date (2026-01-31) or a timestamp (2026-01-31T12:00:00Z, any UTC offset). An unparseable or impossible date (2026-02-30) is rejected with 400 and not billed. | [optional] |
 | **event_type** | **string**| Event type, case-insensitive. | [optional] |
-| **limit** | **int**|  | [optional] [default to 100] |
+| **limit** | **int**| Rows to return, 1 to 1000. The cap is 1000 rows per call: larger values are clamped to 1000, so page with &#x60;offset&#x60; by the number of rows you actually received. 0, negative and non-numeric values are rejected with 400 and not billed. | [optional] [default to 100] |
 
 ### Return type
 

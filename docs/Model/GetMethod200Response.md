@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**\Abliteration\Client\Model\MethodDetail**](MethodDetail.md) |  |
+**data** | [**\Abliteration\Client\Model\GetMethod200ResponseAllOfData**](GetMethod200ResponseAllOfData.md) |  |
 **cost** | **int** | Credits this call costs. |
 **credits_remaining** | **int** | Wallet balance after the call. Unchanged while metering is preview. |
 **rate_limit_limit** | **int** | Ceiling for the current window. Also returned as X-RateLimit-Limit. |
