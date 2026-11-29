@@ -100,9 +100,9 @@ $apiInstance = new Abliteration\Client\Api\DatasetsApi(
 $category = 'category_example'; // string | Workflow stage, for example heal or extract.
 $author = 'author_example'; // string | Publisher handle, case-insensitive.
 $license = 'license_example'; // string | License string as published.
-$sort = '-downloads'; // string
-$limit = 50; // int | Rows to return, 1 to 1000. Values outside the range are clamped, not rejected.
-$offset = 0; // int | Rows to skip. Negative and non-numeric values are treated as 0.
+$sort = 'downloads'; // string | Bare key is the natural direction (downloads/likes = most first, dates = newest first). A leading `-` flips it. `created` and `first_seen` are aliases for the full column names.
+$limit = 50; // int | Rows to return, 1 to 1000. The cap is 1000 rows per call: larger values are clamped to 1000, so page with `offset` by the number of rows you actually received. 0, negative and non-numeric values are rejected with 400 and not billed.
+$offset = 0; // int | Rows to skip, 0 or more. Negative and non-numeric values are rejected with 400 and not billed.
 
 try {
     $result = $apiInstance->listDatasets($category, $author, $license, $sort, $limit, $offset);
@@ -119,9 +119,9 @@ try {
 | **category** | **string**| Workflow stage, for example heal or extract. | [optional] |
 | **author** | **string**| Publisher handle, case-insensitive. | [optional] |
 | **license** | **string**| License string as published. | [optional] |
-| **sort** | **string**|  | [optional] [default to &#39;-downloads&#39;] |
-| **limit** | **int**| Rows to return, 1 to 1000. Values outside the range are clamped, not rejected. | [optional] [default to 50] |
-| **offset** | **int**| Rows to skip. Negative and non-numeric values are treated as 0. | [optional] [default to 0] |
+| **sort** | **string**| Bare key is the natural direction (downloads/likes &#x3D; most first, dates &#x3D; newest first). A leading &#x60;-&#x60; flips it. &#x60;created&#x60; and &#x60;first_seen&#x60; are aliases for the full column names. | [optional] [default to &#39;downloads&#39;] |
+| **limit** | **int**| Rows to return, 1 to 1000. The cap is 1000 rows per call: larger values are clamped to 1000, so page with &#x60;offset&#x60; by the number of rows you actually received. 0, negative and non-numeric values are rejected with 400 and not billed. | [optional] [default to 50] |
+| **offset** | **int**| Rows to skip, 0 or more. Negative and non-numeric values are rejected with 400 and not billed. | [optional] [default to 0] |
 
 ### Return type
 

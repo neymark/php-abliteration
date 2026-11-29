@@ -29,7 +29,7 @@ $api = new Abliteration\Client\Api\ModelsApi(
 );
 
 $result = $api->listModels(
-    method: 'M4',
+    method_family: 'M10',
     limit: 5
 );
 
@@ -44,7 +44,7 @@ Full API docs: <https://abliteration.org/api>
 ## Available APIs
 
 - `ModelsApi` - list and detail
-- `MethodsApi` - M1-M9 taxonomy
+- `MethodsApi` - the M-codes 2.0 families (`taxonomy: '2.0'`); without it, the M-codes 1.0 codes, deprecated and removed by the API on 2027-03-31
 - `IndicesApi` - DAI, Freedom Velocity, Weaponization, F2W Latency
 - `AuthorsApi`, `DatasetsApi`, `TimelineApi`
 

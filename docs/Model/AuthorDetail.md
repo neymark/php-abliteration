@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**id** | **string** | Same value as &#x60;author&#x60;; added for consistency with the other single-entity payloads. | [optional]
 **author** | **string** |  | [optional]
 **total_models** | **int** |  | [optional]
 **total_downloads** | **int** |  | [optional]
